@@ -7,14 +7,13 @@ Codex, pi and any agent that reads `SKILL.md` files.
 |---|---|
 | [x-bookmarks](skills/x-bookmarks) | Turns your X bookmarks into decisions: saves them, clears them from X, and walks you through each one. |
 
-## Quick start
+## Install
 
-Copy this prompt into your agent:
-
-```text
-Install the x-bookmarks skill: npx skills@latest add dividendsolo/skillz --skill x-bookmarks -g
-Then run /x-bookmarks and walk me through its setup.
+```bash
+npx skills@latest add dividendsolo/skillz --skill x-bookmarks -g
 ```
+
+Then type `/x-bookmarks` in your agent. Each skill's README has its one-time setup.
 
 ## License
 

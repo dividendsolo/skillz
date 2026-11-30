@@ -5,24 +5,36 @@ bookmark to a Markdown file, clears them from X, then walks you through them one
 at a time: each one becomes an agent rule, an issue, a task, an idea, a note, or
 gets dropped.
 
-## Quick start
+## Install
 
-Copy this prompt into your agent:
+One command, in any terminal:
 
-```text
-Install the x-bookmarks skill: npx skills@latest add dividendsolo/skillz --skill x-bookmarks -g
-Then run /x-bookmarks. Walk me through the X developer app setup it needs,
-and ask me where each kind of result should go before the first triage.
+```bash
+npx skills@latest add dividendsolo/skillz --skill x-bookmarks -g
 ```
 
-Then, each week:
+It works in Claude Code, Codex, pi, Cursor and any agent that reads `SKILL.md`
+files. Then open your agent and type:
 
 ```text
 /x-bookmarks
 ```
 
-You know it worked when the session ends with a table of every bookmark, its
-decision, and where it landed, and X shows no bookmarks.
+The first run walks you through the one-time setup.
+
+## One-time setup (about 5 minutes)
+
+1. Make an app at https://developer.x.com (Projects & Apps, then your app).
+2. In its "User authentication settings": turn on OAuth 2.0, set the type to
+   "Native App" (a public client, no secret needed), and set the callback URL to
+   exactly `http://127.0.0.1:8765/callback`.
+3. Copy its Client ID and add it to your shell: `export X_CLIENT_ID=your-client-id`
+4. Buy a few dollars of X API credits in the developer console (see "What it costs").
+5. Your agent runs `x-bookmarks.py auth`, which opens X in your browser. Click
+   Authorize once. The login saves and refreshes itself after that.
+
+You know it worked when a session ends with a table of every bookmark, its
+decision and where it landed, and X shows no bookmarks.
 
 ## Without an agent
 
